@@ -29,34 +29,30 @@ h1, h2, h3, h4, .qw-brand {
 
 .btn-quake {
   background: var(--qw-accent);
-  border: 2px solid var(--qw-ink);
-  border-radius: 0.25rem;
+  border: 1px solid var(--qw-accent);
+  border-radius: 0.5rem;
   color: #fff;
   font-weight: 600;
-  box-shadow: 3px 3px 0 var(--qw-ink);
 }
-.btn-quake:hover {
+.btn-quake:hover,
+.btn-quake:focus-visible {
   background: var(--qw-accent-dark);
+  border-color: var(--qw-accent-dark);
   color: #fff;
-}
-.btn-quake:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--qw-ink);
 }
 
 .form-control, .form-select {
   background-color: var(--qw-card);
-  border: 2px solid var(--qw-ink);
-  border-radius: 0.25rem;
+  border: 1px solid var(--qw-line);
+  border-radius: 0.5rem;
 }
 .form-control:focus, .form-select:focus {
   border-color: var(--qw-accent);
-  box-shadow: 0 0 0 0.25rem rgba(217, 72, 15, 0.25);
+  box-shadow: 0 0 0 0.2rem rgba(217, 72, 15, 0.18);
 }
 
 .qw-card {
   background: var(--qw-card);
-  border: 2px solid var(--qw-ink);
-  border-radius: 0.5rem;
-  box-shadow: 4px 4px 0 var(--qw-ink);
+  border: 1px solid var(--qw-line);
+  border-radius: 0.75rem;
 }

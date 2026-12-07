@@ -1,2 +1,31 @@
-<h1 class="h3">Earthquake list</h1>
-<p>List</p>
+<h1 class="h3 mb-3">Earthquakes</h1>
+
+<app-filter-bar />
+
+<p class="mt-3 mb-2 text-secondary" aria-live="polite">
+  @if (quakes.loading()) {
+    Loading earthquakes…
+  } @else if (!quakes.error()) {
+    {{ quakes.visible().length }} earthquake{{ quakes.visible().length === 1 ? '' : 's' }} found
+  }
+</p>
+
+@if (quakes.error()) {
+  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+    <span>{{ quakes.error() }}</span>
+    <button type="button" class="btn btn-quake btn-sm" (click)="quakes.reload()">Retry</button>
+  </div>
+} @else if (!quakes.loading() && quakes.visible().length === 0) {
+  <div class="qw-card p-4 text-center">
+    <h2 class="h5">No earthquakes match</h2>
+    <p class="mb-0">Try a longer time window, a lower magnitude, or a different state.</p>
+  </div>
+}
+
+<div class="row g-3">
+  @for (q of quakes.visible(); track q.id) {
+    <div class="col-12 col-md-6 col-xl-4">
+      <app-quake-card [quake]="q" />
+    </div>
+  }
+</div>
