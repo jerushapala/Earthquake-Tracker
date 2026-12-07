@@ -1,2 +1,67 @@
-<h1 class="h3">About QuakeWatch</h1>
-<p>Live earthquake data from the USGS, shown on a map and as a searchable list.</p>
+<h1 class="h3 mb-3">About QuakeWatch</h1>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <section class="qw-card p-4 h-100" aria-labelledby="how-heading">
+      <p>
+        QuakeWatch shows recent earthquakes across the United States, including Alaska, Hawaii and
+        Puerto Rico. 
+      </p>
+
+      <h2 class="h5 mt-4">How to use it</h2>
+      <ol class="how">
+        <li>
+          Open the <a routerLink="/">Map</a> to see where earthquakes happened. Hover a dot for a quick
+          summary, or click it to open a popup with a link to the details.
+        </li>
+        <li>
+          Use the filters: state, magnitude, recency. Picking a state zooms the map to it.
+        </li>
+        <li>
+          If you prefer text over map, head to <a routerLink="/list">List</a> to filter through 
+          the earthquakes. 
+        </li>
+        <li>
+          Open any earthquake to see its depth, how many people reported feeling it, and other
+          earthquakes within 100 km.
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="col-lg-5">
+    <section class="qw-card p-4 h-100" aria-labelledby="scale-heading">
+      <h2 id="scale-heading" class="h5">Magnitude</h2>
+      <p class="text-secondary small">
+        Magnitude is a measure of how strong an earthquake is.
+      </p>
+      <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+        @for (s of scale; track s.range) {
+          <li class="d-flex align-items-center gap-3">
+            <app-magnitude-badge [mag]="s.mag" />
+            <div>
+              <div class="fw-semibold">{{ s.range }}</div>
+              <div class="small text-secondary">{{ s.note }}</div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="col-12">
+    <section class="qw-card p-4" aria-labelledby="data-heading">
+      <h2 id="data-heading" class="h5">Where the data comes from</h2>
+      <p>
+        Earthquake data comes directly from the
+        <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Catalog API</a>.
+        Map tiles are from
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+        contributors.
+      </p>
+      <p class="mb-0 small text-secondary">
+        <a href="https://www.usgs.gov/programs/earthquake-hazards" target="_blank" rel="noopener">USGS Earthquake Hazards</a>.
+      </p>
+    </section>
+  </div>
+</div>
