@@ -1,12 +1,11 @@
+/** THIS IS WHERE I MAKE THE CALLS TO API  */
+
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Subject, catchError, map, of, switchMap, tap } from 'rxjs';
 import { detectState } from '../data/states';
-import { Quake, UsgsFeature, UsgsResponse } from '../models/quake';
+import { Quake, QuakeDetail, UsgsDetailFeature, UsgsFeature, UsgsResponse } from '../models/quake';
 import { FilterService, RECENCY_OPTIONS, Recency } from './filter.service';
-
-/** THIS IS WHERE I MAKE THE CALLS TO API  */
-
 
 const API = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
 
@@ -33,6 +32,19 @@ function toQuake(f: UsgsFeature): Quake {
   };
 }
 
+function toDetail(f: UsgsDetailFeature): QuakeDetail {
+  return {
+    ...toQuake(f),
+    magType: f.properties.magType,
+    updated: f.properties.updated,
+    cdi: f.properties.cdi,
+    mmi: f.properties.mmi,
+    alert: f.properties.alert,
+    status: f.properties.status,
+    significance: f.properties.sig,
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class QuakeService {
   private readonly http = inject(HttpClient);
@@ -43,7 +55,7 @@ export class QuakeService {
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 
-  /** Shows the API results, filtered by state and sorted by either strength or recency. */
+  /** What the pages show: the API results narrowed by state and sorted. */
   readonly visible = computed(() => {
     const state = this.filters.state();
     const list = state ? this.all().filter((q) => q.state === state) : [...this.all()];
@@ -82,6 +94,34 @@ export class QuakeService {
 
   reload() {
     this.request$.next({ recency: this.filters.recency(), minMag: this.filters.minMag() });
+  }
+
+  /** One earthquake by its USGS event id (used by the detail page). */
+  getById(id: string) {
+    const params = new HttpParams().set('format', 'geojson').set('eventid', id);
+    return this.http.get<UsgsDetailFeature>(API, { params }).pipe(map(toDetail));
+  }
+
+  /** Other earthquakes within 100 km of this one in the past 30 days. */
+  getNearby(q: Quake) {
+    const start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 19);
+    const params = new HttpParams()
+      .set('format', 'geojson')
+      .set('latitude', q.lat)
+      .set('longitude', q.lon)
+      .set('maxradiuskm', 100)
+      .set('starttime', start)
+      .set('minmagnitude', 1)
+      .set('orderby', 'time')
+      .set('limit', 11);
+    return this.http.get<UsgsResponse>(API, { params }).pipe(
+      map((res) =>
+        res.features
+          .filter((x) => x.id !== q.id && x.properties.mag != null)
+          .map(toQuake)
+          .slice(0, 10),
+      ),
+    );
   }
 
   private fetch(f: ApiFilters) {

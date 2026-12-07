@@ -28,3 +28,25 @@ export interface UsgsFeature {
 export interface UsgsResponse {
   features: UsgsFeature[];
 }
+
+export interface QuakeDetail extends Quake {
+  magType: string | null;
+  updated: number;
+  cdi: number | null;
+  mmi: number | null;
+  alert: string | null;
+  status: string;
+  significance: number;
+}
+
+export interface UsgsDetailFeature extends UsgsFeature {
+  properties: UsgsFeature['properties'] & {
+    magType: string | null;
+    updated: number;
+    cdi: number | null;
+    mmi: number | null;
+    alert: string | null;
+    status: string;
+    sig: number;
+  };
+}

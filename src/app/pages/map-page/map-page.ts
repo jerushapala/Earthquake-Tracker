@@ -94,7 +94,7 @@ export class MapPage {
   private markerFor(q: Quake): L.CircleMarker {
     const color = magnitudeColor(q.mag);
     const marker = L.circleMarker([q.lat, q.lon], {
-      radius: Math.max(4, q.mag * 2.2),
+      radius: 7,
       color: '#1d1f24',
       weight: 1,
       fillColor: color,

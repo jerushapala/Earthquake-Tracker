@@ -1,2 +1,93 @@
-<h1 class="h3">Earthquake details</h1>
-<p>Detail view</p>
+<button type="button" class="btn btn-link px-0 mb-2 fw-semibold" (click)="back()">← Back</button>
+
+@let d = detail();
+
+@if (d.status === 'loading') {
+  <div class="d-flex align-items-center gap-2 py-4" role="status">
+    <div class="spinner-border spinner-border-sm" aria-hidden="true"></div>
+    <span>Loading earthquake…</span>
+  </div>
+} @else if (d.status === 'error') {
+  <div class="qw-card p-4" role="alert">
+    <h1 class="h4">We couldn't find that earthquake</h1>
+    <p>It may have been removed from the USGS catalog, or the connection failed.</p>
+    <a routerLink="/list" class="btn btn-quake">Browse earthquakes</a>
+  </div>
+} @else {
+  @let q = d.quake;
+
+  <header class="d-flex align-items-center gap-3 mb-3">
+    <app-magnitude-badge [mag]="q.mag" />
+    <div>
+      <h1 class="h3 mb-1">{{ q.place }}</h1>
+      <p class="mb-0 text-secondary">
+        {{ q.time | date: 'EEEE, MMM d, y, h:mm a' }} · {{ ago(q.time) }}
+      </p>
+    </div>
+  </header>
+
+  <dl class="row row-cols-2 row-cols-md-3 g-3 mb-4">
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Magnitude</dt>
+        <dd>{{ q.mag.toFixed(1) }}{{ q.magType ? ' ' + q.magType : '' }}</dd>
+      </div>
+    </div>
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Depth</dt>
+        <dd>{{ q.depthKm.toFixed(1) }} km <span class="sub">({{ (q.depthKm * 0.621371).toFixed(1) }} mi)</span></dd>
+      </div>
+    </div>
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Felt reports</dt>
+        <dd>{{ q.felt !== null ? q.felt : 'None' }}</dd>
+      </div>
+    </div>
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Impact alert</dt>
+        <dd>{{ q.alert ? (q.alert | titlecase) : 'None' }}</dd>
+      </div>
+    </div>
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Status</dt>
+        <dd>{{ q.status | titlecase }}</dd>
+      </div>
+    </div>
+    <div class="col">
+      <div class="qw-card stat">
+        <dt>Tsunami flag</dt>
+        <dd>{{ q.tsunami ? 'Set' : 'Not set' }}</dd>
+      </div>
+    </div>
+  </dl>
+  @if (q.tsunami) {
+    <p class="small text-secondary">
+      The flag marks large ocean events. For official information, see
+      <a href="https://www.tsunami.gov" target="_blank" rel="noopener">tsunami.gov</a>.
+    </p>
+  }
+
+  <p class="small text-secondary">
+    Epicenter at {{ q.lat.toFixed(3) }}°, {{ q.lon.toFixed(3) }}°
+    · <a [href]="q.url" target="_blank" rel="noopener">View on USGS ↗</a>
+  </p>
+
+  <section class="mt-4" aria-labelledby="nearby-heading">
+    <h2 id="nearby-heading" class="h5">Other earthquakes within 100 km</h2>
+    @if (nearby().length === 0) {
+      <p class="text-secondary">No other earthquakes recorded nearby in the past 30 days.</p>
+    } @else {
+      <div class="row g-3">
+        @for (n of nearby(); track n.id) {
+          <div class="col-12 col-md-6">
+            <app-quake-card [quake]="n" />
+          </div>
+        }
+      </div>
+    }
+  </section>
+}
