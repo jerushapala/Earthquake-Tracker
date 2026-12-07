@@ -1,0 +1,62 @@
+:root {
+  --qw-ink: #1d1f24;
+  --qw-paper: #f6f1e9;
+  --qw-card: #fffdf9;
+  --qw-line: #d9d0c1;
+  --qw-accent: #d9480f;
+  --qw-accent-dark: #a63608;
+  --qw-low: #2f9e6b;
+  --qw-mid: #e8a317;
+  --qw-high: #d9480f;
+  --qw-severe: #9c1c1c;
+  --bs-body-bg: var(--qw-paper);
+  --bs-body-color: var(--qw-ink);
+  --bs-link-color: var(--qw-accent-dark);
+  --bs-link-hover-color: var(--qw-accent);
+  --bs-border-color: var(--qw-line);
+}
+
+body {
+  background: var(--qw-paper);
+  color: var(--qw-ink);
+}
+
+h1, h2, h3, h4, .qw-brand {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.btn-quake {
+  background: var(--qw-accent);
+  border: 2px solid var(--qw-ink);
+  border-radius: 0.25rem;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--qw-ink);
+}
+.btn-quake:hover {
+  background: var(--qw-accent-dark);
+  color: #fff;
+}
+.btn-quake:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--qw-ink);
+}
+
+.form-control, .form-select {
+  background-color: var(--qw-card);
+  border: 2px solid var(--qw-ink);
+  border-radius: 0.25rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--qw-accent);
+  box-shadow: 0 0 0 0.25rem rgba(217, 72, 15, 0.25);
+}
+
+.qw-card {
+  background: var(--qw-card);
+  border: 2px solid var(--qw-ink);
+  border-radius: 0.5rem;
+  box-shadow: 4px 4px 0 var(--qw-ink);
+}

@@ -1,0 +1,19 @@
+<header class="qw-header">
+  <nav class="container-xl d-flex flex-wrap align-items-center justify-content-between py-2" aria-label="Main">
+    <a routerLink="/" class="qw-brand text-decoration-none" (click)="close()">
+      <span class="qw-pulse" aria-hidden="true"></span>QuakeWatch
+    </a>
+    <button class="qw-burger d-md-none" type="button" (click)="toggle()"
+            [attr.aria-expanded]="open()" aria-controls="nav-links" aria-label="Toggle navigation">
+      <span aria-hidden="true">{{ open() ? '✕' : '☰' }}</span>
+    </button>
+    <ul id="nav-links" class="qw-links list-unstyled mb-0" [class.is-open]="open()">
+      @for (l of links; track l.path) {
+        <li>
+          <a [routerLink]="l.path" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: l.exact }" (click)="close()">{{ l.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>

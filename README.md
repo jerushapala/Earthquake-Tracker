@@ -1,8 +1,8 @@
 # A5
 ## Authors
-Names: [student names here]
+Names: Jerusha Pala 
 
-Emails: [student emails here]
+Emails: jpala@uci.edu
 
 Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
 
