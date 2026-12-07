@@ -1,2 +1,49 @@
-<h1 class="h3">Earthquake map</h1>
-<p>Map</p>
+<h1 class="h3 mb-3">Earthquake map</h1>
+
+<app-filter-bar />
+
+<p class="mt-3 mb-2 text-secondary" aria-live="polite">
+  @if (quakes.loading()) {
+    Loading earthquakes…
+  } @else if (!quakes.error()) {
+    {{ quakes.visible().length }} earthquake{{ quakes.visible().length === 1 ? '' : 's' }} found
+  }
+</p>
+
+@if (quakes.error()) {
+  <div class="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2" role="alert">
+    <span>{{ quakes.error() }}</span>
+    <button type="button" class="btn btn-quake btn-sm" (click)="quakes.reload()">Retry</button>
+  </div>
+}
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="qw-card map-wrap">
+      <div #mapEl class="map" role="region" aria-label="Map of recent earthquakes"></div>
+    </div>
+    <ul class="legend list-unstyled d-flex flex-wrap gap-3 small mt-2 mb-0">
+      <li><span class="dot" style="background: #2f9e6b"></span>Under 3</li>
+      <li><span class="dot" style="background: #e8a317"></span>3 to 3.9</li>
+      <li><span class="dot" style="background: #d9480f"></span>4 to 4.9</li>
+      <li><span class="dot" style="background: #9c1c1c"></span>5 and up</li>
+      <li class="text-secondary">Bigger circle = stronger earthquake</li>
+    </ul>
+  </div>
+
+  <div class="col-lg-4">
+    <h2 class="h6 text-uppercase text-secondary mb-2">
+      @if (quakes.visible().length > sidebar().length) {
+        Showing {{ sidebar().length }} of {{ quakes.visible().length }}
+      } @else {
+        Results
+      }
+    </h2>
+    <div class="side-list d-flex flex-column gap-2">
+      @for (q of sidebar(); track q.id) {
+        <app-quake-card [quake]="q" />
+      }
+    </div>
+    <a routerLink="/list" class="d-inline-block mt-3 fw-semibold">See everything in list view →</a>
+  </div>
+</div>
